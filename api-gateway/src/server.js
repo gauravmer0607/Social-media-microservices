@@ -51,7 +51,7 @@ app.use((req, res, next) => {
    Rate Limiting (Redis)
 ======================= */
 const rateLimitOptions = rateLimit({
-  windowMS: 15 * 60 * 1000, // 15 minutes
+  windowMs: 15 * 60 * 1000, // 15 minutes
   max: 100,
   standardHeaders: true,
   legacyHeaders: false,

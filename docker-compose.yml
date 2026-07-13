@@ -7,64 +7,74 @@ services:
       - "3000:3000"
     env_file: ./api-gateway/.env
     depends_on:
-      - redis
-      - rabbitmq
-    environment:
-      - REDIS_URL=redis://redis:6379
-      - RABBITMQ_URL=amqp://rabbitmq:5672
+      redis:
+        condition: service_started
+      rabbitmq:
+        condition: service_healthy
 
   identity-service:
     build: ./identity-service
     env_file: ./identity-service/.env
     depends_on:
+      - mongodb
       - redis
       - rabbitmq
-    environment:
-      - REDIS_URL=redis://redis:6379
-      - RABBITMQ_URL=amqp://rabbitmq:5672
 
   post-service:
     build: ./post-service
     env_file: ./post-service/.env
     depends_on:
+      - mongodb
       - redis
       - rabbitmq
-    environment:
-      - REDIS_URL=redis://redis:6379
-      - RABBITMQ_URL=amqp://rabbitmq:5672
 
   media-service:
     build: ./media-service
     env_file: ./media-service/.env
     depends_on:
-      - redis
+      - mongodb
       - rabbitmq
-    environment:
-      - REDIS_URL=redis://redis:6379
-      - RABBITMQ_URL=amqp://rabbitmq:5672
 
   search-service:
     build: ./search-service
     env_file: ./search-service/.env
     depends_on:
+      - mongodb
       - redis
       - rabbitmq
-    environment:
-      - REDIS_URL=redis://redis:6379
-      - RABBITMQ_URL=amqp://rabbitmq:5672
 
+  # 1. MongoDB Service (Jo pehle missing thi)
+  mongodb:
+    image: mongo:latest
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+  # 2. Redis Service (Data persistence ke sath)
   redis:
     image: redis:alpine
     ports:
       - "6379:6379"
+    volumes:
+      - redis_data:/data
 
+  # 3. RabbitMQ Service (Sahi Healthcheck structure)
   rabbitmq:
     image: rabbitmq:3-management
     ports:
       - "5672:5672"
       - "15672:15672"
     healthcheck:
-      test: [ "CMD", "rabbitmq-diagnostics", "-q", "ping" ]
-      interval: 30s
-      timeout: 10s
-      retries: 5
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+
+# Server hard disk me data secure rakhne ke liye named volumes
+volumes:
+  mongo_data:
+  redis_data:
+  rabbitmq_data:

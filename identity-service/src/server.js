@@ -58,7 +58,7 @@ app.use((req, res, next) => {
 
 // Ip based rate limiting for sensitive endpoints
 const sensitiveEndpointsLimiter = rateLimit({
-    windowMS : 15*60*1000, //15 min
+    windowMs : 15*60*1000, //15 min
     max : 50,
     standardHeaders : true,
     legacyHeaders : false,

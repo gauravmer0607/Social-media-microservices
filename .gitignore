@@ -1,3 +1,13 @@
-node_modules
+# Har service ke node_modules automatically ignore ho jayenge
+node_modules/
+
+# Kisi bhi folder ke andar ki .env file ko GitHub par jaane se rokega
 .env
+*/.env
+.env.*
+
+# Logs aur OS files
 *.log
+.DS_Store
+dist/
+build/

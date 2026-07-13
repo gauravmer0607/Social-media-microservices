@@ -1,4 +1,4 @@
-const { publishEvent } = require("../../../media-service/src/utils/rabbitmq.js");
+const { publishEvent } = require("../utils/rabbitmq.js");
 const Post = require("../models/Post.js");
 const logger = require('../utils/logger.js');
 const { validateCreatePost } = require("../utils/validation.js");
