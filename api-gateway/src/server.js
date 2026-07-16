@@ -206,3 +206,4 @@ app.listen(PORT, () => {
   logger.info(`Media service → ${process.env.MEDIA_SERVICE_URL}`);
   logger.info(`Search service → ${process.env.SEARCH_SERVICE_URL}`);
 });
+console.log("HELLO");
